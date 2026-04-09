@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clearfront Agency — Web & Marketing Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --cream: #F5F0E8;
+    --black: #080808;
+    --deep: #0D0D0D;
+    --panel: #111111;
+    --mid: #1A1A1A;
+    --text: #C8C2B8;
+    --text-dim: #6B6560;
+    --white: #FFFFFF;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; cursor: none; }
+
+  /* LUXURY CURSOR */
+  .cursor-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:10000; transform:translate(-50%,-50%); transition:width .2s,height .2s; box-shadow:0 0 8px 2px rgba(201,168,76,.7); }
+  .cursor-ring { width:40px; height:40px; border:1px solid rgba(201,168,76,.6); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .5s cubic-bezier(.16,1,.3,1),height .5s cubic-bezier(.16,1,.3,1),border-color .4s,background .4s; backdrop-filter:invert(.04); }
+  .cursor-aura { width:80px; height:80px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 70%); position:fixed; top:0; left:0; pointer-events:none; z-index:9997; transform:translate(-50%,-50%); transition:width .7s,height .7s,opacity .5s; }
+  body.cursor-hover .cursor-dot { width:8px; height:8px; box-shadow:0 0 16px 4px rgba(201,168,76,.9); }
+  body.cursor-hover .cursor-ring { width:60px; height:60px; border-color:var(--gold); background:rgba(201,168,76,.05); }
+  body.cursor-hover .cursor-aura { width:120px; height:120px; }
+  body.cursor-clicking .cursor-ring { width:24px; height:24px; background:rgba(201,168,76,.2); border-color:var(--gold-light); }
+  .cursor-ripple { position:fixed; border-radius:50%; border:1px solid rgba(201,168,76,.5); pointer-events:none; z-index:9996; transform:translate(-50%,-50%) scale(0); animation:rippleOut .7s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes rippleOut { to { transform:translate(-50%,-50%) scale(3); opacity:0; } }
+  .glow-dot { position:fixed; width:3px; height:3px; border-radius:50%; background:var(--gold); pointer-events:none; z-index:9996; opacity:0; animation:floatUp 1.2s ease forwards; }
+  @keyframes floatUp { 0%{opacity:.6;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-100px) scale(.3)} }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:28px 60px; background:transparent; transition:background .4s,padding .4s; }
+  nav.scrolled { background:rgba(8,8,8,.95); backdrop-filter:blur(20px); padding:18px 60px; border-bottom:1px solid rgba(201,168,76,.1); }
+  .nav-logo { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:4px; color:var(--white); text-decoration:none; }
+  .nav-logo span { color:var(--gold); }
+  .nav-links { display:flex; gap:40px; align-items:center; }
+  .nav-links a { color:var(--text); text-decoration:none; font-size:13px; letter-spacing:2px; text-transform:uppercase; transition:color .3s; cursor:none; position:relative; }
+  .nav-links a:not(.nav-cta)::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:right; transition:transform .35s cubic-bezier(.16,1,.3,1); }
+  .nav-links a:not(.nav-cta):hover::after { transform:scaleX(1); transform-origin:left; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-cta { background:transparent; border:1px solid var(--gold); color:var(--gold)!important; padding:10px 24px; transition:all .3s!important; }
+  .nav-cta:hover { background:var(--gold)!important; color:var(--black)!important; }
+
+  /* HERO */
+  #home { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative; padding:0 40px; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(201,168,76,.06) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 20%,rgba(201,168,76,.04) 0%,transparent 60%),linear-gradient(180deg,#080808 0%,#0d0d0d 100%); }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 0%,transparent 100%); }
+  .hero-eyebrow { font-size:11px; letter-spacing:6px; text-transform:uppercase; color:var(--gold); margin-bottom:30px; opacity:0; animation:fadeUp 1s ease .3s forwards; }
+  .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(56px,9vw,128px); font-weight:300; line-height:.95; color:var(--white); margin-bottom:10px; opacity:0; animation:fadeUp 1s ease .5s forwards; }
+  .hero-title em { font-style:italic; color:var(--gold); }
+  .hero-title-second { font-family:'Cormorant Garamond',serif; font-size:clamp(56px,9vw,128px); font-weight:300; line-height:.95; color:var(--white); margin-bottom:16px; opacity:0; animation:fadeUp 1s ease .7s forwards; }
+  .hero-tagline { font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2.2vw,30px); font-weight:300; font-style:italic; color:rgba(201,168,76,.7); letter-spacing:1px; margin-bottom:36px; opacity:0; animation:fadeUp 1s ease .85s forwards; }
+  .hero-sub { font-size:16px; color:var(--text-dim); max-width:520px; line-height:1.75; margin-bottom:50px; opacity:0; animation:fadeUp 1s ease .95s forwards; }
+  .hero-btns { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; opacity:0; animation:fadeUp 1s ease 1.1s forwards; }
+  .hero-line { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:fadeIn 1s ease 1.5s forwards; }
+  .hero-line span { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--text-dim); }
+  .scroll-bar { width:1px; height:60px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease infinite; }
+
+  /* BUTTONS */
+  .btn-primary { background:var(--gold); color:var(--black); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase; padding:16px 40px; border:none; text-decoration:none; transition:all .3s; cursor:none; display:inline-block; position:relative; overflow:hidden; }
+  .btn-primary::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.15) 50%,transparent 100%); transform:translateX(-100%); transition:transform .5s; }
+  .btn-primary:hover::after { transform:translateX(100%); }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 20px 60px rgba(201,168,76,.3); }
+  .btn-outline { background:transparent; color:var(--white); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; letter-spacing:3px; text-transform:uppercase; padding:16px 40px; border:1px solid rgba(255,255,255,.2); text-decoration:none; transition:all .3s; cursor:none; display:inline-block; }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* SECTIONS */
+  section { padding:120px 60px; }
+  .section-label { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:block; }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5vw,70px); font-weight:300; color:var(--white); line-height:1.1; margin-bottom:20px; }
+  .section-title em { font-style:italic; color:var(--gold); }
+  .section-sub { font-size:15px; color:var(--text-dim); line-height:1.8; max-width:500px; }
+
+  /* STATS */
+  .stats-bar { background:var(--panel); border-top:1px solid rgba(201,168,76,.1); border-bottom:1px solid rgba(201,168,76,.1); padding:50px 60px; display:grid; grid-template-columns:repeat(4,1fr); gap:40px; text-align:center; }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:300; color:var(--gold); line-height:1; margin-bottom:8px; text-shadow:0 0 40px rgba(201,168,76,.3); transition:text-shadow .3s; }
+  .stat-num:hover { text-shadow:0 0 80px rgba(201,168,76,.6); }
+  .stat-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--text-dim); }
+
+  /* SERVICES */
+  #services { background:var(--deep); }
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(201,168,76,.1); margin-top:70px; border:1px solid rgba(201,168,76,.1); }
+  .service-card { background:var(--panel); padding:50px 40px; transition:all .5s cubic-bezier(.16,1,.3,1); position:relative; overflow:hidden; }
+  .service-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+  .service-card:hover::before { transform:scaleX(1); }
+  .service-card:hover { background:#161616; transform:translateY(-8px); box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.2); }
+  .service-num { font-family:'Bebas Neue',sans-serif; font-size:64px; color:rgba(201,168,76,.1); line-height:1; margin-bottom:20px; transition:color .4s; }
+  .service-card:hover .service-num { color:rgba(201,168,76,.25); }
+  .service-icon { font-size:28px; margin-bottom:20px; display:block; }
+  .service-name { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400; color:var(--white); margin-bottom:15px; }
+  .service-desc { font-size:14px; color:var(--text-dim); line-height:1.7; }
+
+  /* INDUSTRIES */
+  #industries { background:var(--black); }
+
+  /* TEAM */
+  #team { background:var(--deep); }
+  .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:70px; }
+  .team-card { background:var(--panel); border:1px solid rgba(201,168,76,.08); padding:50px 35px; text-align:center; position:relative; overflow:hidden; transition:all .5s cubic-bezier(.16,1,.3,1); }
+  .team-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(to right,transparent,var(--gold),transparent); transform:scaleX(0); transition:transform .4s; }
+  .team-card:hover::after { transform:scaleX(1); }
+  .team-card:hover { border-color:rgba(201,168,76,.2); transform:translateY(-10px); box-shadow:0 40px 80px rgba(0,0,0,.5); }
+  .team-avatar { width:80px; height:80px; border-radius:50%; background:var(--gold-dim); border:1px solid rgba(201,168,76,.3); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:32px; color:var(--gold); margin:0 auto 24px; }
+  .team-name { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; color:var(--white); margin-bottom:6px; }
+  .team-role { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+  .team-phone { display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--text-dim); text-decoration:none; border:1px solid rgba(201,168,76,.15); padding:10px 20px; transition:all .3s; cursor:none; }
+  .team-phone:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* REVIEWS */
+  #reviews { background:var(--black); overflow:hidden; }
+  .reviews-track { display:flex; gap:30px; margin-top:70px; animation:marquee 30s linear infinite; width:max-content; }
+  .review-card { background:var(--panel); border:1px solid rgba(201,168,76,.1); padding:40px; width:380px; flex-shrink:0; }
+  .review-stars { color:var(--gold); font-size:16px; margin-bottom:20px; letter-spacing:2px; }
+  .review-text { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:300; font-style:italic; color:var(--cream); line-height:1.6; margin-bottom:24px; }
+  .review-author { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); }
+  .review-biz { font-size:12px; color:var(--text-dim); margin-top:4px; }
+
+  /* FAQ */
+  #faq { background:var(--deep); }
+  .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; margin-top:70px; }
+  .faq-list { display:flex; flex-direction:column; }
+  .faq-item { border-bottom:1px solid rgba(201,168,76,.1); }
+  .faq-question { display:flex; justify-content:space-between; align-items:center; padding:28px 0; cursor:none; font-size:16px; color:var(--white); font-weight:400; transition:color .3s; }
+  .faq-question:hover { color:var(--gold); }
+  .faq-toggle { width:28px; height:28px; border:1px solid rgba(201,168,76,.3); display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:18px; flex-shrink:0; transition:all .3s; }
+  .faq-item.open .faq-toggle { background:var(--gold); color:var(--black); transform:rotate(45deg); }
+  .faq-answer { max-height:0; overflow:hidden; transition:max-height .4s,padding .3s; font-size:14px; color:var(--text-dim); line-height:1.8; }
+  .faq-item.open .faq-answer { max-height:200px; padding-bottom:24px; }
+
+  /* CONTACT */
+  #contact { background:var(--black); }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; margin-top:70px; }
+  .contact-info { display:flex; flex-direction:column; gap:30px; }
+  .contact-item { display:flex; align-items:flex-start; gap:20px; padding:30px; background:var(--panel); border:1px solid rgba(201,168,76,.08); transition:border-color .3s; }
+  .contact-item:hover { border-color:rgba(201,168,76,.25); }
+  .contact-icon { font-size:24px; margin-top:2px; }
+  .contact-item-label { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .contact-item-val { font-size:15px; color:var(--white); }
+  .contact-form { display:flex; flex-direction:column; gap:20px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .form-group { display:flex; flex-direction:column; gap:8px; }
+  .form-group label { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); }
+  .form-group input,.form-group textarea,.form-group select { background:var(--panel); border:1px solid rgba(201,168,76,.15); color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; padding:16px 20px; outline:none; transition:border-color .3s,box-shadow .3s; width:100%; cursor:none; }
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold),0 0 20px rgba(201,168,76,.15); }
+  .form-group select option { background:var(--panel); }
+  .form-group textarea { resize:vertical; min-height:120px; }
+  .form-submit { background:var(--gold); color:var(--black); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase; padding:18px 40px; border:none; cursor:none; transition:all .3s; align-self:flex-start; }
+  .form-submit:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 20px 40px rgba(201,168,76,.25); }
+
+  /* CTA */
+  .cta-banner { background:linear-gradient(135deg,#1a1408 0%,#0d0a04 100%); border-top:1px solid rgba(201,168,76,.2); border-bottom:1px solid rgba(201,168,76,.2); padding:80px 60px; text-align:center; }
+  .cta-banner h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5vw,72px); font-weight:300; color:var(--white); margin-bottom:20px; }
+  .cta-banner p { font-size:16px; color:var(--text-dim); margin-bottom:40px; }
+
+  /* FOOTER */
+  footer { background:var(--deep); border-top:1px solid rgba(201,168,76,.1); padding:60px 60px 40px; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+  .footer-brand-name { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:4px; color:var(--white); margin-bottom:16px; }
+  .footer-brand-name span { color:var(--gold); }
+  .footer-desc { font-size:13px; color:var(--text-dim); line-height:1.8; max-width:280px; }
+  .footer-col h4 { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+  .footer-col a { display:block; font-size:13px; color:var(--text-dim); text-decoration:none; margin-bottom:12px; transition:color .3s; cursor:none; }
+  .footer-col a:hover { color:var(--white); }
+  .footer-bottom { padding-top:30px; border-top:1px solid rgba(255,255,255,.05); display:flex; justify-content:space-between; align-items:center; }
+  .footer-copy { font-size:12px; color:var(--text-dim); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(50px) skewY(2deg)} to{opacity:1;transform:translateY(0) skewY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(.8)} 50%{opacity:1;transform:scaleY(1)} }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  @keyframes orbFloat1 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(60px,-80px) scale(1.15)} 66%{transform:translate(-40px,60px) scale(.9)} }
+  @keyframes orbFloat2 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(-80px,50px) scale(1.1)} 66%{transform:translate(60px,-40px) scale(.95)} }
+  @keyframes orbFloat3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,80px) scale(1.2)} }
+  @keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+  @keyframes cursorPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+  /* ORBS */
+  .orb { position:fixed; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; mix-blend-mode:screen; }
+  .orb-1 { width:500px; height:500px; background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 70%); top:-100px; right:-100px; animation:orbFloat1 18s ease-in-out infinite; }
+  .orb-2 { width:600px; height:600px; background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 70%); bottom:20%; left:-150px; animation:orbFloat2 22s ease-in-out infinite; }
+  .orb-3 { width:400px; height:400px; background:radial-gradient(circle,rgba(180,140,60,.06) 0%,transparent 70%); top:50%; right:10%; animation:orbFloat3 15s ease-in-out infinite; }
+  #particleCanvas { position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.6; }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(50px); transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1); }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:.15s; }
+  .reveal-delay-2 { transition-delay:.3s; }
+  .reveal-delay-3 { transition-delay:.45s; }
+
+  /* SHIMMER TEXT */
+  .shimmer-text { background:linear-gradient(90deg,var(--gold) 0%,#fff8e7 30%,var(--gold-light) 50%,#fff8e7 70%,var(--gold) 100%); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 4s linear infinite; }
+
+  /* HERO HIGHLIGHT */
+  .hero-highlight { position:relative; display:inline-block; }
+  .hero-highlight::after { content:''; position:absolute; left:0; bottom:-4px; right:0; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 1.2s cubic-bezier(.16,1,.3,1) 1.8s; }
+  .hero-highlight.line-visible::after { transform:scaleX(1); }
+
+  /* DIVIDERS */
+  .section-divider { height:1px; background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent); position:relative; overflow:visible; }
+  .section-divider::after { content:'✦'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:var(--gold); font-size:14px; background:var(--black); padding:0 16px; animation:cursorPulse 3s ease infinite; }
+
+  /* NOISE */
+  body::after { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events:none; z-index:9997; opacity:.4; }
+
+  /* CURTAIN */
+  #loadCurtain { position:fixed; inset:0; background:var(--black); z-index:99999; display:flex; align-items:center; justify-content:center; transition:opacity .8s,visibility .8s; }
+  #loadCurtain.gone { opacity:0; visibility:hidden; pointer-events:none; }
+  .curtain-logo { font-family:'Bebas Neue',sans-serif; font-size:48px; letter-spacing:8px; color:var(--white); }
+  .curtain-logo span { color:var(--gold); }
+  .curtain-bar { width:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:20px auto 0; transition:width .8s cubic-bezier(.16,1,.3,1); box-shadow:0 0 20px rgba(201,168,76,.6); }
+
+  /* PROGRESS */
+  #progressBar { position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold)); background-size:200% auto; animation:shimmer 2s linear infinite; z-index:9999; width:0%; transition:width .1s linear; box-shadow:0 0 10px rgba(201,168,76,.8); }
+
+  @media (max-width:900px) {
+    nav{padding:20px 24px} nav.scrolled{padding:14px 24px} .nav-links{display:none}
+    section{padding:80px 24px} .stats-bar{grid-template-columns:repeat(2,1fr);padding:40px 24px}
+    .services-grid{grid-template-columns:1fr} .team-grid{grid-template-columns:1fr}
+    .faq-grid{grid-template-columns:1fr} .contact-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr} .footer-grid{grid-template-columns:1fr;gap:30px}
+    .footer-bottom{flex-direction:column;gap:10px;text-align:center} .cta-banner{padding:60px 24px}
+    body{cursor:auto} .cursor-dot,.cursor-ring,.cursor-aura{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="loadCurtain">
+  <div style="text-align:center;">
+    <div class="curtain-logo">CLEAR<span>FRONT</span></div>
+    <div class="curtain-bar" id="curtainBar"></div>
+  </div>
+</div>
+
+<div id="progressBar"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<canvas id="particleCanvas"></canvas>
+<div class="cursor-aura" id="cursorAura"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<nav id="navbar">
+  <a href="#home" class="nav-logo">CLEAR<span>FRONT</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#industries">Industries</a>
+    <a href="#team">Team</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <p class="hero-eyebrow">Nationwide Web Design & Marketing Agency</p>
+  <h1 class="hero-title">Built for Businesses</h1>
+  <h1 class="hero-title-second">That Want <em class="hero-highlight shimmer-text" id="heroHighlight">More.</em></h1>
+  <p class="hero-tagline">More than just a website. More than just traffic.</p>
+  <p class="hero-sub">Clearfront builds premium websites and marketing systems that put your business in front of the right customers — fast. We've helped 150+ companies stop losing leads and start winning them.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Claim Your Free Strategy Call</a>
+    <a href="#services" class="btn-outline">See What We Do</a>
+  </div>
+  <div class="hero-line">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="reveal">
+    <div class="stat-num" data-target="150">0</div>
+    <div class="stat-label">Sites Delivered</div>
+  </div>
+  <div class="reveal reveal-delay-1">
+    <div class="stat-num" data-target="98">0</div>
+    <div class="stat-label">Client Satisfaction %</div>
+  </div>
+  <div class="reveal reveal-delay-2">
+    <div class="stat-num">1–3</div>
+    <div class="stat-label">Day Avg Delivery</div>
+  </div>
+  <div class="reveal reveal-delay-3">
+    <div class="stat-num" data-target="50">0</div>
+    <div class="stat-label">States Served</div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+<section id="services">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="section-label reveal">What We Do</span>
+    <h2 class="section-title reveal">Exceptional Services.<br><em>Real Results.</em></h2>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <span class="service-icon">🌐</span>
+        <h3 class="service-name">Web Design & Development</h3>
+        <p class="service-desc">High-converting, mobile-first websites built with speed and precision. From single-page sites to full custom builds — delivered in days, not months.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <span class="service-icon">📈</span>
+        <h3 class="service-name">Digital Marketing</h3>
+        <p class="service-desc">SEO, Google Ads, and social media strategies engineered to drive real traffic, real leads, and real revenue to your business.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <span class="service-icon">✦</span>
+        <h3 class="service-name">Brand Identity</h3>
+        <p class="service-desc">Logos, color systems, and brand guidelines that make you unforgettable. We build brands that stand for something in your market.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <span class="service-icon">📱</span>
+        <h3 class="service-name">Social Media Setup</h3>
+        <p class="service-desc">Professional social media presence built from the ground up — profiles, content strategy, and audience growth systems ready to go.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <span class="service-icon">🔍</span>
+        <h3 class="service-name">Local SEO Domination</h3>
+        <p class="service-desc">Own your local market. We optimize your Google Business Profile and site so customers find you first — every time they search.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <span class="service-icon">⚡</span>
+        <h3 class="service-name">Ongoing Support</h3>
+        <p class="service-desc">Monthly maintenance, updates, and performance reports so your digital presence stays sharp, secure, and ahead of the competition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+<section id="industries">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;max-width:800px;margin:0 auto;">
+      <span class="section-label reveal">Who We Serve</span>
+      <h2 class="section-title reveal" style="font-size:clamp(48px,8vw,110px);line-height:1;"><em>Every</em> Business.</h2>
+      <p class="section-sub reveal" style="margin:30px auto 0;max-width:560px;font-size:17px;line-height:1.8;">It doesn't matter what you do or who you serve — if you're in business, Clearfront is in your corner. We build websites and marketing strategies for <em style="color:var(--gold);font-style:normal;font-weight:500;">any industry, any size, anywhere in the country.</em></p>
+      <div class="reveal" style="margin-top:44px;"><a href="#contact" class="btn-primary">Let's Work Together</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+<section id="team">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="section-label reveal">The Team</span>
+    <h2 class="section-title reveal">The People Behind<br><em>Your Success.</em></h2>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">N</div>
+        <div class="team-name">Nico</div>
+        <div class="team-role">Founder & Lead Designer</div>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin-bottom:24px;">Nico leads creative direction and client strategy — turning visions into high-converting digital experiences.</p>
+        <a href="tel:2487278674" class="team-phone">📞 (248) 727-8674</a>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">F</div>
+        <div class="team-name">Frankie</div>
+        <div class="team-role">Development Lead</div>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin-bottom:24px;">Frankie engineers every site for performance, speed, and conversion — making sure your website works as hard as you do.</p>
+        <a href="tel:2488824993" class="team-phone">📞 (248) 882-4993</a>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">D</div>
+        <div class="team-name">Drew</div>
+        <div class="team-role">Marketing Strategist</div>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin-bottom:24px;">Drew builds and executes marketing strategies that drive traffic, generate leads, and grow your business across every channel.</p>
+        <a href="tel:9472476495" class="team-phone">📞 (947) 247-6495</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-bottom:120px;overflow:hidden;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="section-label reveal">Client Reviews</span>
+    <h2 class="section-title reveal">What Our Clients <em>Say.</em></h2>
+  </div>
+  <div style="margin-top:70px;overflow:hidden;position:relative;">
+    <div style="position:absolute;top:0;left:0;bottom:0;width:150px;background:linear-gradient(to right,var(--black),transparent);z-index:2;pointer-events:none;"></div>
+    <div style="position:absolute;top:0;right:0;bottom:0;width:150px;background:linear-gradient(to left,var(--black),transparent);z-index:2;pointer-events:none;"></div>
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Drew helped me and walked me through running ads for the company, and helped me increase brand sales and traction to my market."</p><div class="review-author">Nick Stevens</div><div class="review-biz">Steven's Online Design</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Clearfront had our website up and running within days. Clean, professional, and exactly what our business needed to start getting calls online."</p><div class="review-author">Marcus T.</div><div class="review-biz">Peak Plumbing & HVAC — Chicago, IL</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Nico and the team were incredible to work with. They built us a site we're proud of and our customers actually comment on how professional it looks."</p><div class="review-author">Sofia R.</div><div class="review-biz">Luxe Skin & Spa — Miami, FL</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Drew helped me and walked me through running ads for the company, and helped me increase brand sales and traction to my market."</p><div class="review-author">Nick Stevens</div><div class="review-biz">Steven's Online Design</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Clearfront had our website up and running within days. Clean, professional, and exactly what our business needed to start getting calls online."</p><div class="review-author">Marcus T.</div><div class="review-biz">Peak Plumbing & HVAC — Chicago, IL</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Nico and the team were incredible to work with. They built us a site we're proud of and our customers actually comment on how professional it looks."</p><div class="review-author">Sofia R.</div><div class="review-biz">Luxe Skin & Spa — Miami, FL</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="faq-grid">
+      <div>
+        <span class="section-label reveal">FAQ</span>
+        <h2 class="section-title reveal">Your Questions,<br><em>Answered.</em></h2>
+        <p class="section-sub reveal" style="margin-top:20px;">We keep things transparent. No jargon, no runaround — just straight answers about how we work.</p>
+        <div style="margin-top:40px;" class="reveal"><a href="#contact" class="btn-primary">Ask Us Anything</a></div>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">How fast can you actually build my website?<div class="faq-toggle">+</div></div>
+          <div class="faq-answer">Most of our websites are completed and live within 1–3 business days. We don't believe in making you wait — we move fast without cutting corners, and you'll see your design before we finalize anything.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Do I need to be tech-savvy to work with you?<div class="faq-toggle">+</div></div>
+          <div class="faq-answer">Not at all. We handle everything — design, development, hosting setup, and launch. You tell us about your business and what you want, we take it from there. Our process is simple: a quick call, we build, you approve, we launch. That's it.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">What's included with a Clearfront website?<div class="faq-toggle">+</div></div>
+          <div class="faq-answer">Every website includes mobile-friendly design, fast load speeds, contact forms, SEO foundation, and professional copywriting support. We also offer optional Google Business Profile setup, social media integration, and ongoing monthly support packages.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Do you work with businesses outside Michigan?<div class="faq-toggle">+</div></div>
+          <div class="faq-answer">Yes — we work with businesses across the entire country. Our process is 100% remote and communication is seamless. Whether you're in Los Angeles or Boston, we deliver the same premium experience to every client, everywhere.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">What happens after my site goes live?<div class="faq-toggle">+</div></div>
+          <div class="faq-answer">We offer ongoing monthly support to keep your site updated, secure, and performing. Our marketing packages also kick in post-launch to drive traffic via SEO, Google Ads, and social media — so your investment keeps compounding over time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2 class="reveal">Ready to Grow Your <em>Business?</em></h2>
+  <p class="reveal">Let's build something extraordinary together — starting this week.</p>
+  <a href="#contact" class="btn-primary reveal">Get Your Free Consultation</a>
+</div>
+
+<section id="contact">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="section-label reveal">Contact</span>
+    <h2 class="section-title reveal">Let's Build Something<br><em>Remarkable.</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-item-label">Location</div><div class="contact-item-val">Michigan — Serving Nationwide</div></div></div>
+        <div class="contact-item"><div class="contact-icon">✉️</div><div><div class="contact-item-label">Email Us</div><div class="contact-item-val"><a href="mailto:clearfrontagency1@gmail.com" style="color:var(--white);text-decoration:none;">clearfrontagency1@gmail.com</a></div></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-item-label">Call Nico</div><div class="contact-item-val">(248) 727-8674</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-item-label">Call Frankie</div><div class="contact-item-val">(248) 882-4993</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-item-label">Call Drew</div><div class="contact-item-val">(947) 247-6495</div></div></div>
+        <div class="contact-item"><div class="contact-icon">⚡</div><div><div class="contact-item-label">Response Time</div><div class="contact-item-val">Within 24 hours, guaranteed</div></div></div>
+      </div>
+      <div class="contact-form reveal reveal-delay-1">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@yourbusiness.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(555) 000-0000"></div>
+        <div class="form-group">
+          <label>Business Type</label>
+          <select>
+            <option value="" disabled selected>Select your industry</option>
+            <option>Law / Legal</option><option>Wellness / Spa / Salon</option><option>Restaurant / Food & Beverage</option>
+            <option>Medical / Healthcare</option><option>Real Estate</option><option>Fitness / Gym</option>
+            <option>Contracting / Trades</option><option>Retail / E-Commerce</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select>
+            <option value="" disabled selected>What do you need?</option>
+            <option>New Website</option><option>Website + Marketing Package</option><option>Ongoing Monthly Marketing</option>
+            <option>Brand Identity</option><option>Full Business Package</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell Us About Your Business</label><textarea placeholder="Give us a brief overview — what you do, who you serve, and what you're looking to achieve..."></textarea></div>
+        <button class="form-submit" onclick="handleSubmit(this)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">CLEAR<span>FRONT</span></div>
+        <p class="footer-desc">Premium web design and marketing agency serving businesses nationwide. We build digital presences that convert.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#industries">Industries</a>
+        <a href="#team">Team</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:2487278674">Nico: (248) 727-8674</a>
+        <a href="tel:2488824993">Frankie: (248) 882-4993</a>
+        <a href="tel:9472476495">Drew: (947) 247-6495</a>
+        <a href="mailto:clearfrontagency1@gmail.com">clearfrontagency1@gmail.com</a>
+        <a href="#contact" style="margin-top:8px;color:var(--gold);">Get a Free Quote →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Clearfront Agency. All rights reserved.</div>
+      <div class="footer-copy" style="color:var(--gold);">Built to Convert. Built to Last.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // LOAD CURTAIN
+  const curtainBar = document.getElementById('curtainBar');
+  const curtain = document.getElementById('loadCurtain');
+  setTimeout(() => { curtainBar.style.width = '220px'; }, 100);
+  setTimeout(() => { curtain.classList.add('gone'); }, 1100);
+  setTimeout(() => { const h = document.getElementById('heroHighlight'); if(h) h.classList.add('line-visible'); }, 2400);
+
+  // PARTICLES
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+  const particles = [];
+  class Particle {
+    constructor() { this.reset(); }
+    reset() { this.x=Math.random()*W; this.y=Math.random()*H; this.size=Math.random()*1.2+.3; this.speedX=(Math.random()-.5)*.25; this.speedY=-Math.random()*.35-.1; this.opacity=Math.random()*.45+.05; this.life=1; this.decay=Math.random()*.003+.001; }
+    update() { this.x+=this.speedX; this.y+=this.speedY; this.life-=this.decay; if(this.life<=0||this.y<-10) this.reset(); }
+    draw() { ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fillStyle=`rgba(201,168,76,${this.opacity*this.life})`; ctx.fill(); }
+  }
+  for(let i=0;i<100;i++) particles.push(new Particle());
+  function drawParticles() {
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++) {
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y, dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<90){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.strokeStyle=`rgba(201,168,76,${.035*(1-dist/90)*particles[i].life})`; ctx.lineWidth=.5; ctx.stroke(); }
+    }
+    particles.forEach(p=>{p.update();p.draw()});
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // LUXURY CURSOR
+  const dot=document.getElementById('cursorDot'), ring=document.getElementById('cursorRing'), aura=document.getElementById('cursorAura');
+  let mx=0,my=0,rx=0,ry=0,ax=0,ay=0,lastX=0,lastY=0,trailTimer=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  document.addEventListener('mousedown',()=>{
+    document.body.classList.add('cursor-clicking');
+    const r=document.createElement('div'); r.className='cursor-ripple'; r.style.cssText=`left:${mx}px;top:${my}px;width:40px;height:40px;`; document.body.appendChild(r); setTimeout(()=>r.remove(),700);
+  });
+  document.addEventListener('mouseup',()=>document.body.classList.remove('cursor-clicking'));
+  document.querySelectorAll('a,button,.service-card,.team-card,.faq-question,input,textarea,select').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+  function animateCursor() {
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+    rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+    const vx=mx-lastX, vy=my-lastY, speed=Math.sqrt(vx*vx+vy*vy);
+    lastX=mx; lastY=my;
+    const angle=Math.atan2(vy,vx)*(180/Math.PI), stretch=Math.min(1+speed*.04,1.7), squeeze=1/stretch;
+    if(!document.body.classList.contains('cursor-hover')&&!document.body.classList.contains('cursor-clicking'))
+      ring.style.transform=`translate(-50%,-50%) rotate(${angle}deg) scaleX(${stretch}) scaleY(${squeeze})`;
+    else ring.style.transform='translate(-50%,-50%)';
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    ax+=(mx-ax)*.06; ay+=(my-ay)*.06;
+    aura.style.left=ax+'px'; aura.style.top=ay+'px';
+    trailTimer++;
+    if(speed>3&&trailTimer%3===0){ const d=document.createElement('div'); d.className='glow-dot'; d.style.cssText=`left:${mx}px;top:${my}px;`; document.body.appendChild(d); setTimeout(()=>d.remove(),1200); }
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // MAGNETIC BUTTONS
+  document.querySelectorAll('.btn-primary,.btn-outline,.nav-cta').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{ const r=btn.getBoundingClientRect(); btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`; });
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+  });
+
+  // SCROLL
+  const progressBar=document.getElementById('progressBar');
+  window.addEventListener('scroll',()=>{
+    progressBar.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+    document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+    const hg=document.querySelector('.hero-grid'), hb=document.querySelector('.hero-bg');
+    if(hg) hg.style.transform=`translateY(${window.scrollY*.18}px)`;
+    if(hb) hb.style.transform=`translateY(${window.scrollY*.08}px)`;
+  });
+
+  // REVEAL
+  const revealObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(r=>revealObs.observe(r));
+
+  // COUNTERS
+  function animateCounter(el,target) {
+    let start=0;
+    const step=ts=>{ if(!start)start=ts; const p=Math.min((ts-start)/2500,1), e2=1-Math.pow(1-p,4); el.textContent=Math.floor(e2*target)+(el.dataset.target=='98'?'%':'+'); if(p<1)requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const statObs=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting){animateCounter(e.target,parseInt(e.target.dataset.target));statObs.unobserve(e.target);} }),{threshold:.5});
+  document.querySelectorAll('.stat-num[data-target]').forEach(n=>statObs.observe(n));
+
+  // 3D TILT
+  document.querySelectorAll('.service-card,.team-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{ const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; card.style.transform=`translateY(-10px) rotateX(${-y*7}deg) rotateY(${x*7}deg)`; card.style.transition='transform .05s linear'; });
+    card.addEventListener('mouseleave',()=>{ card.style.transform=''; card.style.transition='transform .6s cubic-bezier(.16,1,.3,1)'; });
+  });
+
+  // SCRAMBLE
+  function scramble(el) {
+    const orig=el.textContent; let i=0; const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ✦•';
+    const iv=setInterval(()=>{ el.textContent=orig.split('').map((c,idx)=>{ if(c===' ')return ' '; if(idx<i/3)return orig[idx]; return chars[Math.floor(Math.random()*chars.length)]; }).join(''); i++; if(i>=orig.length*3){el.textContent=orig;clearInterval(iv);} },28);
+  }
+  const lblObs=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting){scramble(e.target);lblObs.unobserve(e.target);} }),{threshold:.5});
+  document.querySelectorAll('.section-label').forEach(l=>lblObs.observe(l));
+
+  // FAQ
+  function toggleFaq(el) { const item=el.parentElement, isOpen=item.classList.contains('open'); document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open')); if(!isOpen)item.classList.add('open'); }
+
+  // FORM
+  function handleSubmit(btn) { btn.textContent='Message Sent ✓'; btn.style.background='#2a7a4e'; btn.style.color='#fff'; btn.style.boxShadow='0 0 40px rgba(42,122,78,.4)'; setTimeout(()=>{ btn.textContent='Send Message →'; btn.style.background=''; btn.style.color=''; btn.style.boxShadow=''; },3500); }
+
+  // MARQUEE
+  const track=document.getElementById('reviewsTrack');
+  if(track){ track.addEventListener('mouseenter',()=>track.style.animationPlayState='paused'); track.addEventListener('mouseleave',()=>track.style.animationPlayState='running'); }
+</script>
+</body>
+</html>
